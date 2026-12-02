@@ -4,8 +4,12 @@ Path planning, control and onboard localisation of a simulated lunar rover, in M
 A rover has to drive about 76 km across a lunar region, between craters and ridges, to two targets, and know where it is along the way.
 
 <p align="center">
-  <img src="results/figures/task3_ekf.png" width="520" alt="Trajectory reconstructed by the Kalman filter on the lunar map">
+  <img src="results/animation/rover_drive.gif" width="900" alt="Animation of the drive: the dead reckoning drifts away while the Kalman filter stays on the true path; its uncertainty ellipse grows without landmarks and collapses at each lidar measurement">
 </p>
+
+<p align="center"><sub>The dead reckoning (orange) drifts by kilometres while the Kalman filter (white) stays on the true path.
+In the window on the right the filter's 95% ellipse grows on the stretches without landmarks (grey bands below) and collapses at the next lidar measurement (yellow).
+Full resolution: <a href="results/animation/rover_drive.mp4">rover_drive.mp4</a>.</sub></p>
 
 ## The problem
 
@@ -23,6 +27,7 @@ Requires base MATLAB only (no toolboxes). Tested with R2026a.
 ```matlab
 main          % the three tasks: figures in results/figures, numbers in results/summary.txt
 monte_carlo   % consistency of five filters over 50 noise realisations (results/monte_carlo.txt)
+animate       % animation of the drive (results/animation, a few minutes)
 ```
 
 All problem data and tuning parameters are in [`src/rover_parameters.m`](src/rover_parameters.m).
@@ -31,6 +36,7 @@ All problem data and tuning parameters are in [`src/rover_parameters.m`](src/rov
 |---|---|
 | `main.m` | Runs the three tasks |
 | `monte_carlo.m` | Filter consistency analysis (NEES) |
+| `animate.m` | Animation of the drive, MP4 and GIF |
 | `src/rover_parameters.m` | Problem data, planning, control and filter settings |
 | `src/plan_leg.m`, `src/lspb_via_points.m` | Reference path: linear segments with parabolic blends through via points |
 | `src/rover_controller.m`, `src/simulate_drive.m` | Moving target follower and move to a point control, ode45 integration |
